@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101315"><meta name="description" content="A private, offline residency and travel allowance tracker.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="icon" href="./icon-192.png"><link rel="stylesheet" href="./style.css">
+<title>Mexico Residency Tracker</title>
+<script defer src="./calc.js"></script><script defer src="./app.js"></script>
+</head>
+<body>
+<main class="shell">
+<header><div class="brand"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><div><h1>Mexico Residency</h1><p>Personal tracker</p></div></div><button id="settingsBtn" class="icon-btn" aria-label="Settings" title="Settings">&#9881;</button></header>
+<div class="today"><span class="dot"></span><span id="today"></span><span class="zone">CDMX</span></div>
+<div id="notice" role="status" hidden></div>
+<section id="setup" class="panel" hidden><h2>Set up your tracker</h2><p>Choose your residency start date, or import your backup to get started.</p><button class="primary" id="setupBtn">Set residency date</button><button class="secondary" id="setupImport">Import backup</button></section>
+<div id="dashboard" hidden>
+<section class="panel residency"><div class="section-head"><h2>Residency progress</h2><span id="status" class="tag"></span></div>
+<div class="headline"><span id="progress">—</span><span class="unit">%</span></div>
+<div class="meter" role="progressbar" id="progressMeter" aria-label="Residency progress" aria-valuemin="0" aria-valuemax="100"><div id="progressFill" class="green"></div></div>
+<div class="dates"><span id="startDate"></span><span id="targetDate"></span></div>
+<div class="metrics"><div><span>Days completed</span><strong id="elapsed"></strong></div><div><span>Days remaining</span><strong id="remaining"></strong></div></div>
+</section>
+<section class="panel allowance"><div class="section-head"><h2>Travel allowance</h2><span id="limitLabel" class="tag"></span></div>
+<div class="metric-pair"><div><span>Days abroad</span><strong id="used" class="amber-text"></strong></div><div><span>Days available</span><strong id="available" class="green-text"></strong></div></div>
+<div class="meter travel" id="travelMeter" role="progressbar" aria-label="Travel allowance used" aria-valuemin="0" aria-valuemax="100"><div id="travelFill" class="amber"></div></div>
+<div class="dates"><span id="usage"></span><span id="window"></span></div><p id="warning" class="alert" hidden></p>
+<div class="rule"></div>
+<div class="summary"><span>In Mexico since start</span><b id="inside"></b></div><div class="summary"><span>Abroad since start</span><b id="abroad"></b></div><div class="summary" id="projectionRow"><span>Projected use at <span id="projectedDate"></span></span><b id="projected"></b></div>
+</section>
+<section class="history"><div class="section-head"><h2>Travel history <span id="tripCount" class="count"></span></h2><button id="addBtn" class="add">＋ Add trip</button></div><div id="trips"></div></section>
+</div>
+<section class="tools"><button id="exportBtn" class="secondary">↓ Export data</button><button id="importBtn" class="secondary">↑ Import data</button><input type="file" accept=".json,application/json" id="importFile" hidden></section>
+<footer>Data stays on this device. A travel day is counted by date difference (departure inclusive, return exclusive). Rolling window: two calendar years, clipped to residency start. The 180-day default is a planning estimate, not an SRE ruling.</footer>
+</main>
+<dialog id="settings"><form id="settingsForm"><div class="section-head"><h2>Settings</h2><button type="button" class="close" aria-label="Close">×</button></div><label>Residency start<input id="residencyInput" type="date" required></label><label>Travel allowance (days)<input id="limitInput" type="number" min="1" max="730" step="1" required></label><p class="hint">Two calendar years from your start date. Changes are saved on this device.</p><p class="error" id="settingsError" role="alert"></p><button class="primary" type="submit">Save settings</button></form></dialog>
+<dialog id="tripDialog"><form id="tripForm"><div class="section-head"><h2 id="tripTitle">Add trip</h2><button type="button" class="close" aria-label="Close">×</button></div><label>Departure<input id="out" type="date" required></label><label id="returnLabel">Return<input id="back" type="date" required></label><label class="check"><input id="ongoing" type="checkbox"> Currently abroad / no return date</label><p id="tripError" class="error" role="alert"></p><button type="submit" class="primary">Save trip</button></form></dialog>
+<dialog id="confirmDialog"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="tools"><button value="cancel" class="secondary">Cancel</button><button value="confirm" class="primary" id="confirmAction">Confirm</button></div></form></dialog>
+</body></html>
